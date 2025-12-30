@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Honest Content Writer - AI-Powered Content Generation</title>
+
+  <!-- Import map (fonts only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="index.css">
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0"
+  }
+}
+</script>
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">Honest Content Writer</h1>
+
+    <form id="promptForm" class="card" autocomplete="off">
+      <label for="topic" class="label">Enter topic or request</label>
+      <textarea id="topic" name="topic" rows="5" placeholder="Write a headline, brief, or request..." maxlength="1200" aria-describedby="counter help"></textarea>
+      <div class="meta-row">
+        <div id="counter" class="counter" aria-live="polite">0 words · 0 chars</div>
+        <div id="spinner" class="spinner hidden" role="status" aria-label="Loading response"></div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="form-group">
+          <label for="tone" class="label small">Tone</label>
+          <select id="tone" name="tone" aria-label="Tone">
+            <option>Professional</option>
+            <option>Friendly</option>
+            <option>Direct</option>
+            <option>Casual</option>
+            <option>Empathetic</option>
+            <option>Persuasive</option>
+            <option>Formal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="length" class="label small">Content Length</label>
+          <select id="length" name="length" aria-label="Content Length">
+            <option>Very Short (e.g., headline)</option>
+            <option>Short (e.g., one paragraph)</option>
+            <option selected>Medium (e.g., a few paragraphs)</option>
+            <option>Long (approx. 700 words)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="generate" class="btn" type="submit">Write</button>
+      
+      <div id="help" class="help">The assistant writes short, clear, and natural content per your prompt.</div>
+    </form>
+
+    <section id="outputArea" class="card output" hidden>
+      <div class="meta">
+        <strong>Result</strong>
+        <button id="copyBtn" class="ghost" type="button">Copy</button>
+      </div>
+      <div id="result" class="result"></div>
+    </section>
+  </main>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>
